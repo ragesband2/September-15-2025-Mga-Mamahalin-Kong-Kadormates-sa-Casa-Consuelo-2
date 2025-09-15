@@ -1,0 +1,230 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Mamahalin Kong Kadormates</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .name-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .image-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .image-container img {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 10px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        @keyframes glowEffect {
+            0% { box-shadow: 0 0 5px #ff0000; }
+            25% { box-shadow: 0 0 15px #00ff00; }
+            50% { box-shadow: 0 0 25px #0000ff; }
+            75% { box-shadow: 0 0 15px #ffff00; }
+            100% { box-shadow: 0 0 5px #ff0000; }
+        }
+        .animate-hue {
+            animation: hueShift 2s ease infinite;
+        }
+        .glow-effect {
+            animation: glowEffect 2s ease infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Mamahalin Kong Kadormates sa Casa Consuelo</h1>
+        
+        <table id="dormmatesTable">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Titulo</th>
+                    <th>Papel Sa Buhay Ko</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-name="Angeline">
+                    <td class="name-cell">Angeline</td>
+                    <td>Bipolar Ex</td>
+                    <td>Unang Pagmamahal at 9 Taon na Sakit ng Puso</td>
+                </tr>
+                <tr data-name="Z-Axis (Zaira)">
+                    <td class="name-cell">Z-Axis (Zaira)</td>
+                    <td>Huling Pagmamahal</td>
+                    <td>Kaibigan at Mahal na Tapos ng Alpabeto</td>
+                </tr>
+                <tr data-name="Pearl Axis (Reinalyn)">
+                    <td class="name-cell">Pearl Axis (Reinalyn)</td>
+                    <td>Polygamy Interest</td>
+                    <td>Gusto Kong Ligawan Kahit Nakipagbreak Na</td>
+                </tr>
+                <tr data-name="V-Axis (Veronica)">
+                    <td class="name-cell">V-Axis (Veronica)</td>
+                    <td>Vagina Axis</td>
+                    <td>Ibigay Mo Ang Ligaya Ng Puso Ko</td>
+                </tr>
+                <tr data-name="Den-Den">
+                    <td class="name-cell">Den-Den</td>
+                    <td>Cousin</td>
+                    <td>Nagustuhan Dahil Sa Ngiti</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="image-container" id="imageContainer">
+            <span class="close-btn">&times;</span>
+            <img id="displayedImage" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        // Speech synthesis setup
+        const synth = window.speechSynthesis;
+        let utterance = null;
+        
+        // Table click event
+        document.querySelectorAll('.name-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const name = this.textContent;
+                showImage(name);
+                speakText(`Ikaw ay ${name}, ang mahal ko.`);
+            });
+        });
+        
+        // Close image container
+        document.querySelector('.close-btn').addEventListener('click', function() {
+            hideImage();
+            stopSpeech();
+        });
+        
+        // Show image function
+        function showImage(name) {
+            const imageContainer = document.getElementById('imageContainer');
+            const displayedImage = document.getElementById('displayedImage');
+            
+            // Set image source based on name
+            switch(name) {
+                case 'Angeline':
+                    displayedImage.src = 'https://picsum.photos/seed/angeline/400/300.jpg';
+                    break;
+                case 'Z-Axis (Zaira)':
+                    displayedImage.src = 'https://picsum.photos/seed/zaxis/400/300.jpg';
+                    break;
+                case 'Pearl Axis (Reinalyn)':
+                    displayedImage.src = 'https://picsum.photos/seed/pearl/400/300.jpg';
+                    break;
+                case 'V-Axis (Veronica)':
+                    displayedImage.src = 'https://picsum.photos/seed/vaxis/400/300.jpg';
+                    break;
+                case 'Den-Den':
+                    displayedImage.src = 'https://picsum.photos/seed/denden/400/300.jpg';
+                    break;
+                default:
+                    displayedImage.src = 'https://picsum.photos/seed/default/400/300.jpg';
+            }
+            
+            imageContainer.style.display = 'flex';
+            
+            // Apply animations
+            setTimeout(() => {
+                displayedImage.classList.add('animate-hue', 'glow-effect');
+            }, 100);
+        }
+        
+        // Hide image function
+        function hideImage() {
+            const imageContainer = document.getElementById('imageContainer');
+            const displayedImage = document.getElementById('displayedImage');
+            
+            displayedImage.classList.remove('animate-hue', 'glow-effect');
+            imageContainer.style.display = 'none';
+        }
+        
+        // Speak text function
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.rate = 0.8; // Slower rate for better understanding
+            synth.speak(utterance);
+        }
+        
+        // Stop speech function
+        function stopSpeech() {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+        }
+        
+        // Handle outside click to close
+        document.getElementById('imageContainer').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideImage();
+                stopSpeech();
+            }
+        });
+    </script>
+</body>
+</html>
